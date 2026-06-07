@@ -1,0 +1,10 @@
+description = "Verify a claimed citation against the real record at its identifier (fabrication detection)."
+prompt = """Verify the claimed citation the user described against the record at its identifier.
+
+!{npx -y scholar-sidekick-cli verify {{args}} --json --no-color}
+
+This expects the cited title plus an identifier, e.g. `--title "…" --doi 10.…` (also accepts
+`--pmid`, `--pmcid`, `--isbn`, `--arxiv`, `--issn`, `--ads`, `--who-iris`, and optional `--author`,
+`--year`, `--container`). It catches the "real DOI + invented title" fabrication pattern. From the
+JSON above, report the verdict (match / mismatch / not_found), the claimed vs resolved title, and the
+reason. No API key is required for the core check."""

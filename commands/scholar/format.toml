@@ -1,0 +1,8 @@
+description = "Format a citation in any style (default Vancouver) from a DOI/PMID/ISBN/arXiv/etc."
+prompt = """Format the citation(s) for the identifier(s) the user provided.
+
+!{npx -y scholar-sidekick-cli format {{args}} --json --no-color}
+
+From the JSON above, render each formatted citation, note the style used (`styleUsed`) and the
+formatter (builtin vs CSL), and surface any warnings. The default style is Vancouver; the user can
+pass `--style apa` (or any CSL style id). No API key is required."""

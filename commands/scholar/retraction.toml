@@ -1,0 +1,8 @@
+description = "Check whether a work has been retracted, corrected, or flagged (Crossref / Retraction Watch)."
+prompt = """Check the retraction status of the single identifier the user provided.
+
+!{npx -y scholar-sidekick-cli retraction {{args}} --json --no-color}
+
+From the JSON above, state clearly whether the work is retracted, has corrections, or has an
+expression of concern, and list any notices with their details. Takes a single id (DOI, PMID, PMCID,
+arXiv, or ADS bibcode). No API key is required."""

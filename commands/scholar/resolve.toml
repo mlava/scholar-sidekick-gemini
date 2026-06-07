@@ -1,0 +1,7 @@
+description = "Resolve a DOI/PMID/ISBN/arXiv/etc. to structured bibliographic metadata (CSL JSON)."
+prompt = """Resolve the identifier(s) the user provided to structured metadata.
+
+!{npx -y scholar-sidekick-cli resolve {{args}} --json --no-color}
+
+From the JSON above, summarize each record: title, authors, container/journal, year, type, and the
+identifiers present. Multiple identifiers can be passed at once. No API key is required."""

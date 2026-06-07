@@ -1,0 +1,33 @@
+{
+  "name": "scholar-sidekick",
+  "version": "0.1.0",
+  "description": "Resolve scholarly IDs (DOI, PMID, ISBN, arXiv…) into citations (10,000+ styles) and bibliography exports, and check retraction, open-access, and citation-fabrication status — via Scholar Sidekick.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "scholar-sidekick": {
+      "command": "npx",
+      "args": ["-y", "scholar-sidekick-mcp@latest"],
+      "cwd": "${extensionPath}"
+    }
+  },
+  "settings": [
+    {
+      "name": "Scholar Sidekick API key",
+      "description": "Optional free first-party ssk_ key from https://scholar-sidekick.com/account — raises rate limits and enables the verifier's LLM screen. Works without a key (anonymous tier).",
+      "envVar": "SCHOLAR_API_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "RapidAPI key",
+      "description": "Optional RapidAPI subscription key for paid/managed tiers (routes via the RapidAPI gateway).",
+      "envVar": "RAPIDAPI_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "Scholar Sidekick API URL",
+      "description": "Override the API base URL (defaults to https://scholar-sidekick.com).",
+      "envVar": "SCHOLAR_SIDEKICK_URL",
+      "sensitive": false
+    }
+  ]
+}

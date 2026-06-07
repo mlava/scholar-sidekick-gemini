@@ -1,0 +1,8 @@
+description = "Check whether a work is open access and where to find the best legal copy (Unpaywall)."
+prompt = """Check the open-access status of the single identifier the user provided.
+
+!{npx -y scholar-sidekick-cli oa {{args}} --json --no-color}
+
+From the JSON above, state whether the work is open access, its OA status (gold/green/hybrid/etc.),
+and the best legal location (URL, PDF, license, version) if one exists. Takes a single id (DOI, PMID,
+PMCID, arXiv, ISBN, or ADS bibcode). No API key is required."""

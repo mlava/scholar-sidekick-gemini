@@ -1,0 +1,9 @@
+description = "Export a citation to a bibliography file (BibTeX, RIS, CSL-JSON, EndNote, …)."
+prompt = """Export the identifier(s) the user provided to a bibliography file format.
+
+!{npx -y scholar-sidekick-cli export {{args}} --json --no-color}
+
+The format is chosen with `--format` (bib, ris, csv, csl, endnote-xml, endnote-refer, refworks,
+medline, zotero-rdf, txt); default is BibTeX. From the output above, present the raw file content in
+a fenced code block so the user can copy it, and state which format was produced. Multiple
+identifiers can be exported at once. No API key is required."""
