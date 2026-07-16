@@ -1,0 +1,12 @@
+description = "Audit a whole bibliography file: per-entry fabrication check + retraction status, plus a corpus summary."
+prompt = """Audit the bibliography the user pointed at (a BibTeX / RIS / CSL-JSON file path).
+
+!{npx -y scholar-sidekick-cli audit {{args}} --json --no-color}
+
+This expects a file path, e.g. `refs.bib` (also accepts `--format bibtex|ris|csl-json` to override
+auto-detection and `--no-retraction` to skip the retraction lookup; max 25 entries per call). Each
+entry runs the "real DOI + invented title" fabrication check plus a retraction lookup. From the JSON
+above, report a per-entry verdict table (sourceKey, verdict — matched / mismatch / ambiguous /
+not_found — and any retraction flag) followed by the corpus summary, and call out any mismatched
+(likely fabricated) or retracted entries. This audits citation identity — it does NOT check whether
+each source supports the claim it is cited for. No API key is required."""

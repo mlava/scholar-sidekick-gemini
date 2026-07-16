@@ -14,9 +14,9 @@ and fetched on demand via `npx`. There is nothing to build.
 It gives Gemini two ways to use Scholar Sidekick:
 
 - **MCP tools** the agent can call autonomously: `resolveIdentifier`, `formatCitation`,
-  `exportCitation`, `checkRetraction`, `checkOpenAccess`, `verifyCitation`.
+  `exportCitation`, `checkRetraction`, `checkOpenAccess`, `verifyCitation`, `auditBibliography`.
 - **Slash commands** you invoke directly: `/scholar:format`, `:resolve`, `:export`, `:verify`,
-  `:retraction`, `:oa`.
+  `:audit`, `:retraction`, `:oa`.
 
 > **No API key required.** Everything works on the anonymous, rate-limited free tier.
 
@@ -73,6 +73,7 @@ screen. `SCHOLAR_SIDEKICK_URL` overrides the API base URL (defaults to
 /scholar:resolve 10.1056/NEJMoa2033700 38000000
 /scholar:export 10.1056/NEJMoa2033700 --format bib
 /scholar:verify --title "Some claimed title" --doi 10.1056/NEJMoa2033700
+/scholar:audit refs.bib
 /scholar:retraction 10.1056/NEJMoa2033700
 /scholar:oa 10.1056/NEJMoa2033700
 ```
@@ -115,7 +116,7 @@ This works cleanly here because the extension stays within the portable subset:
 Invocation differs from Gemini CLI — this is expected:
 
 - There is **no `/scholar:format` slash command** in `agy`. The commands become **skills** (named
-  `format`, `resolve`, `export`, `verify`, `retraction`, `oa` under
+  `format`, `resolve`, `export`, `verify`, `audit`, `retraction`, `oa` under
   `~/.gemini/config/plugins/scholar-sidekick/skills/`) that the agent invokes, and the **MCP tools**
   are called by the agent directly. Just ask in natural language, e.g. *"use scholar-sidekick to
   format 10.1056/NEJMoa2033700 in APA"*.
@@ -127,7 +128,7 @@ Invocation differs from Gemini CLI — this is expected:
 ## Hosted HTTP MCP (alternative)
 
 If you'd rather not run the server locally via `npx`, Scholar Sidekick also exposes a hosted
-Streamable-HTTP MCP endpoint with the same six tools at `https://scholar-sidekick.com/api/mcp`. This
+Streamable-HTTP MCP endpoint with the same seven tools at `https://scholar-sidekick.com/api/mcp`. This
 extension uses the local `npx` stdio form because it migrates to Antigravity without a `serverUrl`
 rename.
 
@@ -136,7 +137,7 @@ rename.
 ```
 gemini-extension.json     # manifest: MCP server + settings + contextFileName
 GEMINI.md                 # context auto-loaded into the model
-commands/scholar/         # /scholar:format|resolve|export|verify|retraction|oa (shell out to the CLI)
+commands/scholar/         # /scholar:format|resolve|export|verify|audit|retraction|oa (shell out to the CLI)
 ```
 
 ## Links

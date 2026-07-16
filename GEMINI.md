@@ -18,12 +18,17 @@ pattern). It uses a free anonymous tier — **no API key required**.
 - `checkOpenAccess` — check Unpaywall for OA status and the best legal copy.
 - `verifyCitation` — cross-check a *claimed* citation (title + identifier) against the real record to
   catch fabrication. Use this — not `resolveIdentifier` — when the question is "is this citation real?"
+- `auditBibliography` — verify a WHOLE bibliography in one call (BibTeX / RIS / CSL-JSON text or a
+  pre-parsed claims array, max 25 entries): per-entry fabrication verdict + retraction status, plus a
+  corpus summary. The batch counterpart to `verifyCitation`.
 
 **Slash commands (user-invoked; they shell out to the `scholar` CLI):**
 - `/scholar:format <id> [--style apa]` — format a citation.
 - `/scholar:resolve <id…>` — raw metadata (batch ok).
 - `/scholar:export <id…> --format bib` — export a bibliography file.
 - `/scholar:verify --title "…" --doi 10.…` — verify a claimed citation (fabrication detection).
+- `/scholar:audit <file>` — audit a whole bibliography file (BibTeX/RIS/CSL-JSON): per-entry
+  fabrication + retraction verdicts plus a corpus summary.
 - `/scholar:retraction <id>` — retraction / correction / concern check.
 - `/scholar:oa <id>` — open-access check.
 
@@ -34,6 +39,9 @@ pattern). It uses a free anonymous tier — **no API key required**.
 - Use `exportCitation` (or `/scholar:export`) to produce a **reference-manager file**.
 - Use `verifyCitation` (or `/scholar:verify`) to **catch fabricated citations** — pass the claimed
   title plus its DOI/PMID/etc.; the verifier compares the claimed title against the resolved record.
+- Use `auditBibliography` (or `/scholar:audit`) when the input is a **whole bibliography** — a
+  pasted reference list or a .bib/.ris/CSL-JSON file — rather than a single citation. It audits
+  citation identity (fabrication + retraction) per entry; it does not check claim support.
 - Use `checkRetraction` / `checkOpenAccess` (or `/scholar:retraction` / `/scholar:oa`) for
   **integrity checks** on a single work.
 

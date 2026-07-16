@@ -1,6 +1,6 @@
 {
   "name": "scholar-sidekick",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Resolve scholarly IDs (DOI, PMID, ISBN, arXiv…) into citations (10,000+ styles) and bibliography exports, and check retraction, open-access, and citation-fabrication status — via Scholar Sidekick.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
