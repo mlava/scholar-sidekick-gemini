@@ -4,7 +4,8 @@ Scholar Sidekick resolves scholarly identifiers (DOI, PMID, PMCID, ISBN, arXiv, 
 bibcode, WHO IRIS URL) into formatted citations (10,000+ CSL styles) and bibliography exports
 (BibTeX, RIS, CSL-JSON, EndNote, RefWorks, MEDLINE, Zotero RDF, CSV, text), and checks **retraction
 status**, **open-access status**, and **citation fabrication** (the "real DOI + invented title"
-pattern). It uses a free anonymous tier — **no API key required**.
+pattern). A shortDOI alias (`10/aabbe`, from shortdoi.org) is accepted anywhere a DOI is, and
+expanded to the full DOI before resolving. It uses a free anonymous tier — **no API key required**.
 
 ## Capabilities exposed by this extension
 

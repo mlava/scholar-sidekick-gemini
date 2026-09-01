@@ -1,4 +1,4 @@
-description = "Format a citation in any style (default Vancouver) from a DOI/PMID/ISBN/arXiv/etc."
+description = "Format a citation in any style (default Vancouver) from a DOI (shortDOI aliases accepted)/PMID/ISBN/arXiv/etc."
 prompt = """Format the citation(s) for the identifier(s) the user provided.
 
 !{npx -y scholar-sidekick-cli format {{args}} --json --no-color}

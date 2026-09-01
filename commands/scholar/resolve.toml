@@ -1,4 +1,4 @@
-description = "Resolve a DOI/PMID/ISBN/arXiv/etc. to structured bibliographic metadata (CSL JSON)."
+description = "Resolve a DOI (shortDOI aliases accepted)/PMID/ISBN/arXiv/etc. to structured bibliographic metadata (CSL JSON)."
 prompt = """Resolve the identifier(s) the user provided to structured metadata.
 
 !{npx -y scholar-sidekick-cli resolve {{args}} --json --no-color}

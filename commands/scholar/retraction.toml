@@ -4,5 +4,4 @@ prompt = """Check the retraction status of the single identifier the user provid
 !{npx -y scholar-sidekick-cli retraction {{args}} --json --no-color}
 
 From the JSON above, state clearly whether the work is retracted, has corrections, or has an
-expression of concern, and list any notices with their details. Takes a single id (DOI, PMID, PMCID,
-arXiv, or ADS bibcode). No API key is required."""
+expression of concern, and list any notices with their details. Takes a single id (DOI, PMID, PMCID, arXiv, or ADS bibcode; shortDOI aliases accepted). No API key is required."""

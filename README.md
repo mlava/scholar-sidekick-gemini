@@ -1,8 +1,9 @@
 # Scholar Sidekick — Gemini CLI extension / Antigravity plugin
 
 Resolve scholarly identifiers and check citations from inside [Gemini CLI](https://geminicli.com)
-(and, after migration, the Antigravity CLI). Scholar Sidekick turns a DOI, PMID, PMCID, ISBN, arXiv
-id, ISSN, NASA ADS bibcode, or WHO IRIS URL into **formatted citations** (10,000+ CSL styles) and
+(and, after migration, the Antigravity CLI). Scholar Sidekick turns a DOI (including shortDOI aliases like
+`10/aabbe`), PMID, PMCID, ISBN, arXiv id, ISSN, NASA ADS bibcode, or WHO IRIS URL into
+**formatted citations** (10,000+ CSL styles) and
 **bibliography exports** (BibTeX, RIS, CSL-JSON, EndNote, RefWorks, MEDLINE, Zotero RDF, CSV, text),
 and checks **retraction status**, **open-access status**, and **citation fabrication**.
 
